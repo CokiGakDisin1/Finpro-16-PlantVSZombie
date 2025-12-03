@@ -1,34 +1,26 @@
 package com.reinathan.frontend;
-
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.reinathan.frontend.state.GameStateManager;
+import com.reinathan.frontend.state.PlayState;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main extends ApplicationAdapter {
-    private SpriteBatch batch;
-    private Texture image;
+    GameStateManager gsm;
+    SpriteBatch batch;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
+        gsm = GameStateManager.getInstance();
+        gsm.push(new PlayState(gsm));
     }
 
     @Override
     public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
-    }
-
-    @Override
-    public void dispose() {
-        batch.dispose();
-        image.dispose();
+        ScreenUtils.clear(0, 0.3f, 0, 1);
+        gsm.update(Gdx.graphics.getDeltaTime());
+        gsm.render(batch);
     }
 }
